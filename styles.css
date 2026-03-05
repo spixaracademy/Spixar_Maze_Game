@@ -1,0 +1,306 @@
+:root{
+  --c-cyan:#00ffef;
+  --c-green:#01f15d;
+  --c-purple:#380083;
+
+  --glass: rgba(255,255,255,.08);
+  --stroke: rgba(255,255,255,.16);
+  --text: rgba(255,255,255,.94);
+  --muted: rgba(255,255,255,.72);
+
+  --glass-purple: rgba(120, 60, 255, 0.18);
+  --glass-purple-strong: rgba(120, 60, 255, 0.26);
+  --stroke-purple: rgba(170, 120, 255, 0.35);
+  --glow-purple: rgba(160, 90, 255, 0.45);
+
+  --shadow: 0 22px 70px rgba(0,0,0,.55);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:#02010a;
+  color:var(--text);
+}
+
+/* =========================
+   FRAME CONTENEDOR
+   ========================= */
+.frame16x9{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.frame16x9 .bg{
+  position:absolute; inset:0;
+  background: url("spixar-ciudad.png") center / cover no-repeat; /* 'cover' es más responsivo */
+  transform:none;
+  filter:saturate(1.05) contrast(1.03);
+}
+
+.bgVignette{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 70% 40%, rgba(0,255,239,.14), transparent 60%),
+    radial-gradient(circle at 25% 55%, rgba(56,0,131,.22), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.55));
+  pointer-events:none;
+}
+
+/* =========================
+   LAYOUT (Posicionamiento por coordenadas)
+   ========================= */
+.layout {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+
+  /* 🛠️ AJUSTA ESTOS PORCENTAJES PARA ENCAJAR CON TU FONDO */
+  /* Posición del Tablero (Laberinto) */
+  --board-width: 40%; /* Qué tan grande es el laberinto respecto a la pantalla */
+  --board-x: 49.8%;     /* Izquierda a derecha (50% es el centro) */
+  --board-y: 63%;     /* Arriba a abajo (50% es el centro) */
+
+  /* Posición del Panel Derecho (Botones) */
+  --panel-width: 25%; /* Ancho del panel */
+  --panel-x: 85%;     /* Izquierda a derecha */
+  --panel-y: 50%;     /* Arriba a abajo */
+}
+
+/* =========================
+   TABLERO central (cuadrado)
+   ========================= */
+.boardCard {
+  position: absolute;
+  left: var(--board-x);
+  top: var(--board-y);
+  transform: translate(-50%, -50%); /* Centra el elemento en su propia coordenada */
+  
+  width: var(--board-width); 
+  aspect-ratio: 1 / 1; /* Mantiene el cuadrado perfecto siempre */
+}
+
+.boardInner {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  padding: 12px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 70px rgba(0,0,0,.55);
+}
+
+.boardInner::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 35%, rgba(0,255,239,.30), transparent 55%);
+  filter: blur(18px);
+  opacity: .9;
+  pointer-events: none;
+}
+
+canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(700px 420px at 50% 35%, rgba(0,255,239,.08), transparent 60%),
+    radial-gradient(800px 600px at 50% 75%, rgba(56,0,131,.30), transparent 60%),
+    rgba(0,0,0,.22);
+}
+
+/* =========================
+   OVERLAY (Pantalla de Inicio / Fin centrada)
+   ========================= */
+.overlay {
+  position: absolute;
+  inset: 0; /* Cubre el 100% del laberinto (arriba, abajo, izq, der) */
+  z-index: 10; /* Asegura que esté por encima del canvas */
+  
+  /* Centrado mágico con Flexbox */
+  display: flex;
+  align-items: center;     /* Centra verticalmente */
+  justify-content: center; /* Centra horizontalmente */
+  
+  background: rgba(0,0,0,.65); /* Un poco más oscuro para que resalte */
+  border-radius: 20px; /* Igualamos al borde del tablero */
+}
+
+.overlayCard {
+  width: min(340px, 90%); /* Tamaño máximo controlado */
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.45));
+  border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 80px rgba(0,0,0,.8);
+  
+  /* Centrar el contenido interno de la tarjeta */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.overlayTitle {
+  font-size: 24px; 
+  font-weight: 1000; 
+  margin-bottom: 5px;
+}
+
+.overlayText {
+  margin: 5px 0 20px; 
+  color: var(--muted); 
+  font-weight: 900; 
+  font-size: 16px;
+}
+
+.overlayHint {
+  margin-top: 14px; 
+  color: var(--muted); 
+  font-size: 12px; 
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* (Las clases .watermark, .overlay, .overlayCard, etc. se mantienen igual, no las borres) */
+
+/* =========================
+   PANEL DERECHO glass
+   ========================= */
+.hudPanel {
+  position: absolute;
+  left: var(--panel-x);
+  top: var(--panel-y);
+  transform: translate(-50%, -50%); /* Centra el panel en su coordenada */
+  
+  width: var(--panel-width);
+  min-width: 260px; /* Evita que se vuelva ilegible si la pantalla es pequeña */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* (El resto de las clases del panel .hudRow, .hudPill, .btn, etc. se mantienen igual) */
+
+.hudRow{
+  display:flex;
+  gap:12px;
+  justify-content:flex-end;
+}
+
+.hudPill{
+  flex: 1;
+  padding: 16px 18px;               
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(140, 80, 255, 0.28), rgba(80, 40, 160, 0.22));
+  border: 1px solid var(--stroke-purple);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 45px rgba(80, 0, 140, 0.35), inset 0 0 0 1px rgba(255,255,255,.06);
+}
+
+.hudLabel{font-size:13px;color:var(--muted)}
+.hudValue{font-size:22px;font-weight:1000}
+.hudValue small{font-size:12px;color:var(--muted);margin-left:3px}
+
+.hudGlass{
+  padding: 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(120, 60, 255, 0.30), rgba(50, 20, 110, 0.32));
+  border: 1px solid var(--stroke-purple);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 70px rgba(70, 0, 140, 0.45), inset 0 0 0 1px rgba(255,255,255,.05);
+}
+
+.sideTitle{font-weight:1000;font-size:16px;margin:14px 0 10px}
+.sideList{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.55}
+
+/* Toggle, Switch y Botones se mantienen igual */
+.toggleRow{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.toggleLabel{font-size:12px;color:var(--muted);font-weight:900}
+.toggleRight{display:flex;align-items:center;gap:10px}
+.toggleText{font-size:12px;color:var(--muted);font-weight:900}
+
+.switch{position:relative;display:inline-block;width:50px;height:28px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background: rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);transition:.2s;border-radius:999px;}
+.slider:before{content:"";position:absolute;height:22px;width:22px;left:3px;top:2px;background: linear-gradient(180deg, #fff, rgba(255,255,255,.85));transition:.2s;border-radius:50%;box-shadow: 0 10px 18px rgba(0,0,0,.35);}
+.switch input:checked + .slider{background: rgba(0,255,239,.18);border-color: rgba(0,255,239,.35);}
+.switch input:checked + .slider:before{transform: translateX(22px)}
+
+.btn{cursor:pointer;border:none;padding:12px 16px;border-radius:16px;font-weight:1000;color:#031013;background: linear-gradient(90deg, var(--c-cyan), var(--c-green));box-shadow: 0 16px 40px rgba(0,255,239,.20);transition: transform .14s ease, filter .14s ease;}
+.btn:hover{transform: translateY(-2px); filter:saturate(1.1)}
+.btn:active{transform: translateY(1px)}
+.btn.big{width:100%;padding:14px 16px;border-radius:18px}
+.btn.pill{width:100%; margin-top:12px; border-radius:14px}
+
+.joystickArea{margin-top:14px;padding:12px;border-radius:16px;border:1px solid rgba(0,255,239,.22);background: rgba(0,255,239,.06);}
+.joyTitle{font-weight:1000;margin-bottom:10px}
+.joystick{position:relative;width:220px;height:220px;margin:0 auto;touch-action:none;user-select:none;}
+.joyBase{position:absolute;inset:0;border-radius:50%;background: radial-gradient(circle, rgba(0,255,239,.12), rgba(0,0,0,.24));border:1px solid rgba(0,255,239,.28);box-shadow: 0 0 40px rgba(0,255,239,.18);}
+.joyGlow{position:absolute;inset:-30px;border-radius:50%;background: radial-gradient(circle, rgba(0,255,239,.18), transparent 60%);filter: blur(14px);animation: pulse 1.8s ease-in-out infinite;pointer-events:none;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+.joyKnob{position:absolute;width:86px;height:86px;left:50%;top:50%;transform: translate(-50%,-50%);border-radius:50%;background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.75));box-shadow: 0 18px 30px rgba(0,0,0,.45);}
+.joyHint{text-align:center;margin-top:10px;color:var(--muted);font-size:12px}
+
+/* =========================
+   MEDIA QUERY (Móviles)
+   ========================= */
+/* =========================
+   MEDIA QUERY (Móviles)
+   ========================= */
+@media (max-width: 980px) {
+  .frame16x9 {
+    aspect-ratio: auto;
+    min-height: 100vh;
+  }
+  
+  .layout {
+    position: relative; /* Apagamos la posición absoluta del layout */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra horizontalmente */
+    justify-content: flex-start;
+    padding: 6% 4%;
+    gap: 24px;
+    overflow-y: auto;
+  }
+  
+  .boardCard {
+    position: relative; /* Apagamos la posición absoluta */
+    left: auto;         /* Reseteamos las coordenadas */
+    top: auto;
+    transform: none;    /* Quitamos el translate que lo movía */
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    flex-shrink: 0;
+  }
+  
+  .hudPanel {
+    position: relative; /* Apagamos la posición absoluta */
+    left: auto;         /* Reseteamos las coordenadas */
+    top: auto;
+    transform: none;    /* Quitamos el translate */
+    width: 100%;
+    max-width: 500px;
+  }
+}

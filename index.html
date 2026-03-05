@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spixar Maze</title>
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+
+<body>
+  <!-- Frame 16:9 -->
+   
+  <div class="frame16x9" data-bg="spixar-ciudad.png">
+    <div class="bg"></div>
+    
+    <div class="bgVignette"></div>
+    
+    <div class="layout">
+      <!-- TABLERO CENTRAL (cuadrado) -->
+      <section class="boardCard">
+        <div class="boardInner">
+          <canvas id="game"></canvas>
+
+          
+
+          <div id="overlay" class="overlay hidden">
+            <div class="overlayCard">
+              <div class="overlayTitle" id="overlayTitle">¡Tiempo!</div>
+              <div class="overlayText">Puntos: <span id="finalScore">0</span></div>
+              <button id="playAgain" class="btn big">Empezar</button>
+              <div class="overlayHint">Tip: prueba esquinas y pasillos largos 😉</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL DERECHO -->
+      <aside class="hudPanel">
+        <div class="hudRow">
+          <div class="hudPill">
+            <div class="hudLabel">Tiempo</div>
+            <div class="hudValue"><span id="time">60</span><small>s</small></div>
+          </div>
+          <div class="hudPill">
+            <div class="hudLabel">Puntos</div>
+            <div class="hudValue"><span id="score">0</span></div>
+          </div>
+        </div>
+
+        <div class="hudGlass">
+          <div class="toggleRow">
+            <div class="toggleLabel">Control</div>
+            <div class="toggleRight">
+              <span class="toggleText">Teclado</span>
+              <label class="switch">
+                <input id="modeSwitch" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+              <span class="toggleText">Táctil</span>
+            </div>
+          </div>
+
+          <button id="restart" class="btn pill">Reiniciar</button>
+
+          <div class="sideTitle">Instrucciones</div>
+          <ul class="sideList">
+            <li>Recoge todas las chispas que puedas.</li>
+            <li>Evita chocar con paredes.</li>
+            <li>En PC: flechas o WASD.</li>
+            <li>En móvil: activa “Táctil” y usa el joystick.</li>
+          </ul>
+
+          <div id="joystickArea" class="joystickArea hidden">
+            <div class="joyTitle">Joystick</div>
+            <div id="joystick" class="joystick">
+              <div class="joyBase"></div>
+              <div id="knob" class="joyKnob"></div>
+              <div class="joyGlow"></div>
+            </div>
+            <div class="joyHint">Arrastra la palanca para mover a Pixi</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
