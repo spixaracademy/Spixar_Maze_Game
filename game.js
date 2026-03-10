@@ -68,17 +68,47 @@ function resizeCanvas() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
 
-window.addEventListener("resize", () => {
+const ro = new ResizeObserver(() => {
+  // 1. ANTES de recalcular, averiguamos en qué celda de la cuadrícula (columna, fila) está cada uno
+  let pc, ec, cc;
+  if (gridCols && gridRows) {
+    pc = cellFromPos(player.x, player.y);
+    ec = enemies.map(e => cellFromPos(e.x, e.y));
+    cc = coins.map(c => cellFromPos(c.x, c.y));
+  }
+
+  // 2. Ahora sí, actualizamos los tamaños del canvas y la cuadrícula
   resizeCanvas();
   computeLayout();
+
+  // 3. DESPUÉS de recalcular, los ubicamos en el centro de esas mismas celdas
+  if (gridCols && gridRows && pc) {
+    // Re-anclar y actualizar el radio (hitbox) de Pixi
+    const ppos = snapToCellCenter(pc.c, pc.r);
+    player.x = ppos.x;
+    player.y = ppos.y;
+    player.r = Math.max(10, Math.floor(tile * 0.28)); // 🚨 CRUCIAL: Ajusta su colisión al nuevo tamaño
+
+    // Re-anclar y actualizar el radio de los enemigos
+    enemies.forEach((e, i) => {
+      if(!ec[i]) return;
+      const pos = snapToCellCenter(ec[i].c, ec[i].r);
+      e.x = pos.x;
+      e.y = pos.y;
+      e.r = Math.max(10, Math.floor(tile * 0.28)) * ENEMY.sizeScale; // 🚨 CRUCIAL
+    });
+
+    // Re-anclar las chispas (monedas)
+    coins.forEach((coin, i) => {
+      if(!cc[i]) return;
+      const pos = snapToCellCenter(cc[i].c, cc[i].r);
+      coin.x = pos.x;
+      coin.y = pos.y;
+    });
+  }
 });
 
-// ✅ Detecta cambios reales de tamaño (incluye zoom y cambios por embed/layout)
-const ro = new ResizeObserver(() => {
-  resizeCanvas();
-  computeLayout();
-  reanchorEntitiesAfterLayoutChange();
-});
+ro.observe(canvas);
 
 
 // Observa el canvas (cuando cambia su tamaño en CSS)
