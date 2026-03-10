@@ -254,7 +254,7 @@ canvas {
 
 .joystickArea{margin-top:14px;padding:12px;border-radius:16px;border:1px solid rgba(0,255,239,.22);background: rgba(0,255,239,.06);}
 .joyTitle{font-weight:1000;margin-bottom:10px}
-.joystick{position:relative;width:220px;height:220px;margin:0 auto;touch-action:none;user-select:none;}
+.joystick{position:relative;width:160px;height:160px;margin:0 auto;touch-action:none;user-select:none;}
 .joyBase{position:absolute;inset:0;border-radius:50%;background: radial-gradient(circle, rgba(0,255,239,.12), rgba(0,0,0,.24));border:1px solid rgba(0,255,239,.28);box-shadow: 0 0 40px rgba(0,255,239,.18);}
 .joyGlow{position:absolute;inset:-30px;border-radius:50%;background: radial-gradient(circle, rgba(0,255,239,.18), transparent 60%);filter: blur(14px);animation: pulse 1.8s ease-in-out infinite;pointer-events:none;}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.06);opacity:1}}
